@@ -3,9 +3,14 @@ output "vpc_id" {
   value       = aws_vpc.main.id
 }
 
-output "public_subnet_id" {
-  description = "ID of the public subnet"
-  value       = aws_subnet.public.id
+output "public_subnet_ids" {
+  description = "ID of the public subnets"
+  value       = aws_subnet.public[*].id
+}
+
+output "public_subnet_azs" {
+  description = "Availability zones in use"
+  value       = aws_subnet.public[0].availability_zone
 }
 
 output "instance_id" {
